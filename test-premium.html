@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        
+        .test-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .todo-title {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+            text-align: center;
+        }
+        
+        .todo-input {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            color: #333;
+            margin-bottom: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+        
+        .todo-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .todo-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+        }
+        
+        .todo-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(8px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .todo-checkbox {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            background: transparent;
+            margin-right: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .todo-checkbox:hover {
+            border-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+        
+        .todo-checkbox.completed {
+            background: rgba(46, 204, 113, 0.8);
+            border-color: rgba(46, 204, 113, 1);
+        }
+        
+        .todo-checkbox.completed::after {
+            content: '✓';
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .todo-text {
+            flex: 1;
+            text-align: left;
+        }
+        
+        .todo-item.completed .todo-text {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+        
+        .delete-btn {
+            background: rgba(255, 59, 48, 0.8);
+            border: none;
+            color: white;
+            padding: 6px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            transform: scale(0.8);
+            flex-shrink: 0;
+        }
+        
+        .todo-item:hover .delete-btn {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .delete-btn:hover {
+            background: rgba(255, 59, 48, 1);
+            transform: scale(1.1);
+            box-shadow: 0 4px 15px rgba(255, 59, 48, 0.4);
+        }
+        
+        .controls {
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .control-btn {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 0.9rem;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+            margin: 5px;
+        }
+        
+        .control-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transition: all 0.5s ease;
+            transform: translate(-50%, -50%);
+        }
+        
+        .control-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .control-btn:hover::before {
+            width: 200%;
+            height: 200%;
+        }
+        
+        .status {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <div class="status" id="status">Loading premium test...</div>
+        
+        <h2 class="todo-title">Wat is je focus vandaag?</h2>
+        <input type="text" class="todo-input" id="todoInput" placeholder="Voeg een taak toe..." maxlength="100">
+        <ul class="todo-list" id="todoList"></ul>
+        
+        <div class="controls">
+            <button class="control-btn" id="languageBtn">🌐 Language</button>
+            <button class="control-btn" id="testBtn">🧪 Add Test Todo</button>
+        </div>
+    </div>
+
+    <script>
+        console.log('Premium test loaded!');
+        
+        // Test data
+        let todos = [
+            { text: 'Test taak 1', completed: false },
+            { text: 'Test taak 2 (voltooid)', completed: true },
+            { text: 'Test taak 3', completed: false }
+        ];
+        
+        let currentLang = 'nl';
+        
+        const languages = {
+            nl: {
+                todoTitle: "Wat is je focus vandaag?",
+                todoPlaceholder: "Voeg een taak toe..."
+            },
+            en: {
+                todoTitle: "What's your focus today?",
+                todoPlaceholder: "Add a task..."
+            }
+        };
+        
+        function updateStatus(message) {
+            document.getElementById('status').textContent = message;
+            console.log('Status:', message);
+        }
+        
+        function renderTodos() {
+            updateStatus('Rendering todos...');
+            const todoList = document.getElementById('todoList');
+            todoList.innerHTML = '';
+            
+            todos.forEach((todo, index) => {
+                const li = document.createElement('li');
+                li.className = `todo-item ${todo.completed ? 'completed' : ''}`;
+                
+                // Create checkbox
+                const checkbox = document.createElement('div');
+                checkbox.className = `todo-checkbox ${todo.completed ? 'completed' : ''}`;
+                checkbox.addEventListener('click', () => toggleTodo(index));
+                
+                // Create text
+                const text = document.createElement('span');
+                text.className = 'todo-text';
+                text.textContent = todo.text;
+                
+                // Create delete button
+                const deleteBtn = document.createElement('button');
+                deleteBtn.className = 'delete-btn';
+                deleteBtn.textContent = '×';
+                deleteBtn.addEventListener('click', () => deleteTodo(index));
+                
+                li.appendChild(checkbox);
+                li.appendChild(text);
+                li.appendChild(deleteBtn);
+                todoList.appendChild(li);
+            });
+            
+            updateStatus(`Rendered ${todos.length} todos with premium checkboxes`);
+        }
+        
+        function toggleTodo(index) {
+            todos[index].completed = !todos[index].completed;
+            renderTodos();
+            updateStatus(`Toggled todo ${index + 1}`);
+        }
+        
+        function deleteTodo(index) {
+            todos.splice(index, 1);
+            renderTodos();
+            updateStatus(`Deleted todo ${index + 1}`);
+        }
+        
+        function addTodo(text) {
+            if (text.trim()) {
+                todos.push({ text: text.trim(), completed: false });
+                renderTodos();
+                updateStatus(`Added todo: ${text.trim()}`);
+            }
+        }
+        
+        function toggleLanguage() {
+            currentLang = currentLang === 'nl' ? 'en' : 'nl';
+            const lang = languages[currentLang];
+            document.querySelector('.todo-title').textContent = lang.todoTitle;
+            document.getElementById('todoInput').placeholder = lang.todoPlaceholder;
+            updateStatus(`Language switched to: ${currentLang}`);
+        }
+        
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            updateStatus('DOM loaded, setting up events...');
+            
+            const todoInput = document.getElementById('todoInput');
+            todoInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    addTodo(this.value);
+                    this.value = '';
+                }
+            });
+            
+            const languageBtn = document.getElementById('languageBtn');
+            languageBtn.addEventListener('click', toggleLanguage);
+            
+            const testBtn = document.getElementById('testBtn');
+            testBtn.addEventListener('click', () => {
+                addTodo('Nieuwe test taak ' + (todos.length + 1));
+            });
+            
+            // Initial render
+            renderTodos();
+            updateStatus('Premium test ready! Try the checkboxes and hover effects.');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Debug Checkboxes</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .todo-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+        }
+        
+        .todo-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(8px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .todo-checkbox {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            background: transparent;
+            margin-right: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .todo-checkbox:hover {
+            border-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+        
+        .todo-checkbox.completed {
+            background: rgba(46, 204, 113, 0.8);
+            border-color: rgba(46, 204, 113, 1);
+        }
+        
+        .todo-checkbox.completed::after {
+            content: '✓';
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .todo-text {
+            flex: 1;
+            text-align: left;
+        }
+        
+        .todo-item.completed .todo-text {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+        
+        .delete-btn {
+            background: rgba(255, 59, 48, 0.8);
+            border: none;
+            color: white;
+            padding: 6px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            transform: scale(0.8);
+            flex-shrink: 0;
+        }
+        
+        .todo-item:hover .delete-btn {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .delete-btn:hover {
+            background: rgba(255, 59, 48, 1);
+            transform: scale(1.1);
+            box-shadow: 0 4px 15px rgba(255, 59, 48, 0.4);
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .info {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Premium Checkbox Debug</h1>
+        
+        <div class="info">
+            <strong>Test de premium features:</strong><br>
+            • Hover over items → schuiven naar rechts + schalen<br>
+            • Klik checkboxes → worden groen met ✓<br>
+            • Hover over items → delete button verschijnt<br>
+            • Alle animaties zijn smooth cubic-bezier
+        </div>
+        
+        <div class="todo-item">
+            <div class="todo-checkbox"></div>
+            <span class="todo-text">Normale taak - klik checkbox om te voltooien</span>
+            <button class="delete-btn">×</button>
+        </div>
+        
+        <div class="todo-item completed">
+            <div class="todo-checkbox completed"></div>
+            <span class="todo-text">Voltooide taak - groen met vinkje ✓</span>
+            <button class="delete-btn">×</button>
+        </div>
+        
+        <div class="todo-item">
+            <div class="todo-checkbox"></div>
+            <span class="todo-text">Nog een taak - test de hover effecten</span>
+            <button class="delete-btn">×</button>
+        </div>
+        
+        <div class="todo-item">
+            <div class="todo-checkbox"></div>
+            <span class="todo-text">Laatste taak - delete button verschijnt bij hover</span>
+            <button class="delete-btn">×</button>
+        </div>
+    </div>
+    
+    <script>
+        // Add click functionality to checkboxes
+        document.querySelectorAll('.todo-checkbox').forEach(checkbox => {
+            checkbox.addEventListener('click', function() {
+                const todoItem = this.closest('.todo-item');
+                
+                if (this.classList.contains('completed')) {
+                    // Uncomplete
+                    this.classList.remove('completed');
+                    todoItem.classList.remove('completed');
+                } else {
+                    // Complete
+                    this.classList.add('completed');
+                    todoItem.classList.add('completed');
+                }
+            });
+        });
+        
+        // Add click functionality to delete buttons
+        document.querySelectorAll('.delete-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const todoItem = this.closest('.todo-item');
+                todoItem.style.opacity = '0';
+                todoItem.style.transform = 'translateX(-100px)';
+                setTimeout(() => {
+                    todoItem.remove();
+                }, 300);
+            });
+        });
+        
+        console.log('Debug checkboxes loaded - test the premium features!');
+    </script>
+</body>
+</html>

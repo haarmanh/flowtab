@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowTab Debug Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 4px;
+            background: #007bff;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        #debugInfo {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1>FlowTab Debug Test</h1>
+    
+    <div class="test-section">
+        <h2>Script Loading Test</h2>
+        <div id="debugInfo">Loading...</div>
+        <button id="testBtn">Test All Features</button>
+    </div>
+    
+    <div class="test-section">
+        <h2>Time Display Test</h2>
+        <div>Time: <span id="timeDisplay">--:--</span></div>
+        <div>Date: <span id="dateDisplay">Loading...</span></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Quote Test</h2>
+        <div id="quoteText">Loading quote...</div>
+        <div id="quoteAuthor">-- Author</div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Background Test</h2>
+        <div id="background" style="width: 100px; height: 100px; border: 1px solid #ccc; border-radius: 4px;"></div>
+        <button id="changeBackgroundBtn">Change Background</button>
+    </div>
+    
+    <div class="test-section">
+        <h2>Todo Test</h2>
+        <input type="text" id="todoInput" placeholder="Add a todo..." style="padding: 8px; width: 200px;">
+        <ul id="todoList"></ul>
+    </div>
+    
+    <div class="test-section">
+        <h2>Timer Test</h2>
+        <div id="timerDisplay">25:00</div>
+        <button id="startTimerBtn">Start</button>
+        <button id="pauseTimerBtn">Pause</button>
+        <button id="resetTimerBtn">Reset</button>
+        <button id="toggleTimerBtn">Toggle Timer</button>
+    </div>
+    
+    <div class="test-section">
+        <h2>Breathing Test</h2>
+        <button id="breathingBtn">Start Breathing</button>
+    </div>
+    
+    <div id="focusTimer" style="display: none;">
+        <h3>Focus Timer</h3>
+        <div id="timerDisplay2">25:00</div>
+    </div>
+    
+    <div id="breathingOverlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); color: white; text-align: center; padding-top: 200px;">
+        <div>Breathing Exercise Active - Click to close</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowTab Background Script Test</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+        .status {
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .success { background: rgba(76, 175, 80, 0.3); }
+        .error { background: rgba(244, 67, 54, 0.3); }
+        .info { background: rgba(33, 150, 243, 0.3); }
+        button {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 FlowTab Background Script Test</h1>
+        
+        <div class="test-section">
+            <h3>📋 Test Checklist</h3>
+            <div id="testResults">
+                <div class="status info">
+                    <strong>Test Instructions:</strong><br>
+                    1. Installeer de FlowTab extensie via chrome://extensions/<br>
+                    2. Controleer of er automatisch een nieuwe tab wordt geopend<br>
+                    3. Bekijk de console in de background script (Inspect views → background page)<br>
+                    4. Test ook het opnieuw inschakelen van de extensie
+                </div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>🔧 Manual Tests</h3>
+            <button onclick="testNewTab()">Test: Open New Tab</button>
+            <button onclick="testExtensionAPI()">Test: Extension API</button>
+            <button onclick="checkManifest()">Test: Check Manifest</button>
+            <div id="manualTestResults"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>📝 Expected Behavior</h3>
+            <ul>
+                <li>✅ Bij eerste installatie: nieuwe FlowTab wordt automatisch geopend</li>
+                <li>✅ Bij update: console log wordt getoond (geen nieuwe tab)</li>
+                <li>✅ Bij opnieuw inschakelen: nieuwe FlowTab wordt geopend</li>
+                <li>✅ Background script draait zonder errors</li>
+            </ul>
+        </div>
+
+        <div class="test-section">
+            <h3>🐛 Debugging Tips</h3>
+            <ul>
+                <li>Open chrome://extensions/ en klik op "Inspect views → background page"</li>
+                <li>Bekijk de console voor logs van background.js</li>
+                <li>Test door extensie uit/aan te zetten</li>
+                <li>Controleer of alle permissions correct zijn ingesteld</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function testNewTab() {
+            const results = document.getElementById('manualTestResults');
+            try {
+                if (typeof chrome !== 'undefined' && chrome.tabs) {
+                    chrome.tabs.create({});
+                    results.innerHTML = '<div class="status success">✅ New tab opened successfully!</div>';
+                } else {
+                    results.innerHTML = '<div class="status error">❌ Chrome extension API not available (normal in test mode)</div>';
+                }
+            } catch (error) {
+                results.innerHTML = `<div class="status error">❌ Error: ${error.message}</div>`;
+            }
+        }
+
+        function testExtensionAPI() {
+            const results = document.getElementById('manualTestResults');
+            const apiTests = [];
+            
+            if (typeof chrome !== 'undefined') {
+                apiTests.push('✅ chrome object available');
+                if (chrome.runtime) apiTests.push('✅ chrome.runtime available');
+                if (chrome.tabs) apiTests.push('✅ chrome.tabs available');
+                if (chrome.management) apiTests.push('✅ chrome.management available');
+            } else {
+                apiTests.push('❌ chrome object not available');
+            }
+            
+            results.innerHTML = `<div class="status info">${apiTests.join('<br>')}</div>`;
+        }
+
+        function checkManifest() {
+            const results = document.getElementById('manualTestResults');
+            if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.getManifest) {
+                const manifest = chrome.runtime.getManifest();
+                const checks = [];
+                
+                if (manifest.background && manifest.background.service_worker) {
+                    checks.push('✅ Background service worker configured');
+                } else {
+                    checks.push('❌ Background service worker missing');
+                }
+                
+                if (manifest.permissions && manifest.permissions.includes('management')) {
+                    checks.push('✅ Management permission granted');
+                } else {
+                    checks.push('❌ Management permission missing');
+                }
+                
+                results.innerHTML = `<div class="status info">${checks.join('<br>')}</div>`;
+            } else {
+                results.innerHTML = '<div class="status error">❌ Cannot access manifest (not in extension context)</div>';
+            }
+        }
+
+        // Auto-run basic checks on load
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('FlowTab background script test page loaded');
+            testExtensionAPI();
+        });
+    </script>
+</body>
+</html>

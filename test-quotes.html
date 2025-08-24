@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Test Meertalige Quotes</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .quote-section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .quote-text {
+            font-size: 1.3rem;
+            font-style: italic;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .quote-author {
+            font-size: 1rem;
+            opacity: 0.7;
+        }
+        
+        .controls {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        button {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .status {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-family: monospace;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌐 Meertalige Quotes Test</h1>
+        
+        <div class="status" id="status">Loading...</div>
+        
+        <div class="quote-section">
+            <div class="quote-text" id="quoteText">Loading quote...</div>
+            <div class="quote-author" id="quoteAuthor">-- Author</div>
+        </div>
+        
+        <div class="controls">
+            <button id="languageBtn">🌐 Switch Language</button>
+            <button id="newQuoteBtn">🔄 New Quote</button>
+        </div>
+        
+        <div class="status">
+            <strong>Test:</strong><br>
+            1. Klik "Switch Language" om tussen NL/EN te wisselen<br>
+            2. Klik "New Quote" voor een nieuwe quote in huidige taal<br>
+            3. Let op dat quotes automatisch vertalen bij taalwisseling
+        </div>
+    </div>
+
+    <script>
+        let currentLang = 'nl';
+        
+        const quotes = {
+            nl: [
+                {
+                    text: "De beste tijd om een boom te planten was 20 jaar geleden. De op één na beste tijd is nu.",
+                    author: "Chinees spreekwoord",
+                    context: "morning"
+                },
+                {
+                    text: "Focus is het vermogen om 'nee' te zeggen tegen honderd andere goede ideeën.",
+                    author: "Steve Jobs",
+                    context: "work"
+                },
+                {
+                    text: "Kleine stappen elke dag leiden tot grote veranderingen in een jaar.",
+                    author: "Anonymus",
+                    context: "progress"
+                },
+                {
+                    text: "Rust is niet luiheid, het is efficiëntie.",
+                    author: "Bruce Lee",
+                    context: "afternoon"
+                }
+            ],
+            en: [
+                {
+                    text: "The best time to plant a tree was 20 years ago. The second best time is now.",
+                    author: "Chinese Proverb",
+                    context: "morning"
+                },
+                {
+                    text: "Focus is about saying no to a hundred other good ideas.",
+                    author: "Steve Jobs",
+                    context: "work"
+                },
+                {
+                    text: "Small daily improvements lead to staggering long-term results.",
+                    author: "Anonymous",
+                    context: "progress"
+                },
+                {
+                    text: "Rest is not idleness, it is efficiency.",
+                    author: "Bruce Lee",
+                    context: "afternoon"
+                }
+            ]
+        };
+        
+        function updateStatus(message) {
+            document.getElementById('status').textContent = message;
+            console.log('Status:', message);
+        }
+        
+        function getRandomQuote() {
+            const currentQuotes = quotes[currentLang] || quotes.nl;
+            return currentQuotes[Math.floor(Math.random() * currentQuotes.length)];
+        }
+        
+        function displayQuote() {
+            const quote = getRandomQuote();
+            document.getElementById('quoteText').textContent = `"${quote.text}"`;
+            document.getElementById('quoteAuthor').textContent = `— ${quote.author}`;
+            updateStatus(`Quote displayed in ${currentLang.toUpperCase()}: "${quote.text.substring(0, 30)}..."`);
+        }
+        
+        function toggleLanguage() {
+            currentLang = currentLang === 'nl' ? 'en' : 'nl';
+            displayQuote(); // Immediately show new quote in new language
+            updateStatus(`Language switched to ${currentLang.toUpperCase()} - Quote updated automatically`);
+        }
+        
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            updateStatus('Meertalige quotes test loaded');
+            
+            const languageBtn = document.getElementById('languageBtn');
+            languageBtn.addEventListener('click', toggleLanguage);
+            
+            const newQuoteBtn = document.getElementById('newQuoteBtn');
+            newQuoteBtn.addEventListener('click', displayQuote);
+            
+            // Initial quote
+            displayQuote();
+        });
+    </script>
+</body>
+</html>

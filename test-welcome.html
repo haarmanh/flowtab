@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowTab Welcome Page Test</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+        .status {
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .success { background: rgba(76, 175, 80, 0.3); }
+        .info { background: rgba(33, 150, 243, 0.3); }
+        button {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        .preview-frame {
+            width: 100%;
+            height: 400px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌊 FlowTab Welcome Page Test</h1>
+        
+        <div class="test-section">
+            <h3>📋 Welcome Page Features</h3>
+            <div class="status success">
+                <strong>✅ Complete Onboarding Experience</strong><br>
+                • Beautiful animated welcome screen<br>
+                • Feature showcase with icons and descriptions<br>
+                • Step-by-step usage instructions<br>
+                • Multi-language support (Dutch/English)<br>
+                • Interactive buttons and effects<br>
+                • Responsive design for all devices
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>🎯 User Journey</h3>
+            <ol style="line-height: 1.8;">
+                <li><strong>Install Extension</strong> - User installs FlowTab</li>
+                <li><strong>Welcome Page Opens</strong> - Automatic welcome page with instructions</li>
+                <li><strong>Learn Features</strong> - Interactive feature cards with animations</li>
+                <li><strong>Follow Steps</strong> - 5-step guide to get started</li>
+                <li><strong>Try FlowTab</strong> - "Try Now" button opens new tab</li>
+                <li><strong>Pin Extension</strong> - Guided instructions to pin for easy access</li>
+            </ol>
+        </div>
+
+        <div class="test-section">
+            <h3>🎨 Design Elements</h3>
+            <ul style="line-height: 1.6;">
+                <li><strong>Gradient Backgrounds:</strong> Modern glassmorphism design</li>
+                <li><strong>Smooth Animations:</strong> Staggered entrance animations</li>
+                <li><strong>Interactive Cards:</strong> Hover effects and transitions</li>
+                <li><strong>Floating Logo:</strong> Animated FlowTab wave emoji</li>
+                <li><strong>Sparkle Effects:</strong> Subtle background animations</li>
+                <li><strong>Responsive Layout:</strong> Adapts to all screen sizes</li>
+            </ul>
+        </div>
+
+        <div class="test-section">
+            <h3>🌍 Language Support</h3>
+            <div class="status info">
+                <strong>Bilingual Interface:</strong><br>
+                • Dutch (default) - Complete translation<br>
+                • English - Full feature descriptions<br>
+                • Language toggle in top-right corner<br>
+                • Persistent language preference
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>🔧 Technical Implementation</h3>
+            <ul style="line-height: 1.6;">
+                <li><strong>Files:</strong> welcome.html + welcome.js</li>
+                <li><strong>Integration:</strong> Opens automatically on install via background.js</li>
+                <li><strong>Functionality:</strong> Interactive buttons, language switching</li>
+                <li><strong>Storage:</strong> Remembers language preference</li>
+                <li><strong>CSP Compliant:</strong> External JavaScript, no inline scripts</li>
+            </ul>
+        </div>
+
+        <div class="test-section">
+            <h3>🧪 Test Instructions</h3>
+            <div class="status info">
+                <strong>To test the welcome page:</strong><br>
+                1. Install/reload the FlowTab extension<br>
+                2. Welcome page should open automatically<br>
+                3. Test language toggle (top-right)<br>
+                4. Try "Try Now" button (opens new tab)<br>
+                5. Test "Pin Extension" button (shows instructions)<br>
+                6. Check responsive design on mobile
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>📊 Benefits</h3>
+            <div class="status success">
+                <strong>Improved User Experience:</strong><br>
+                • Reduces confusion for new users<br>
+                • Showcases all features immediately<br>
+                • Provides clear next steps<br>
+                • Encourages proper setup (pinning)<br>
+                • Creates positive first impression<br>
+                • Increases feature adoption
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>🚀 Quick Actions</h3>
+            <button onclick="openWelcome()">Open Welcome Page</button>
+            <button onclick="openNewTab()">Test New Tab</button>
+            <button onclick="showFeatures()">Show Features</button>
+        </div>
+
+        <div class="test-section">
+            <h3>📱 Preview</h3>
+            <p style="opacity: 0.8; margin-bottom: 15px;">
+                The welcome page will look similar to this test page but with full animations, 
+                feature cards, and interactive elements.
+            </p>
+            <div style="text-align: center; padding: 20px; background: rgba(255, 255, 255, 0.05); border-radius: 10px;">
+                <div style="font-size: 3rem; margin-bottom: 15px;">🌊</div>
+                <h2 style="margin-bottom: 10px;">Welkom bij FlowTab!</h2>
+                <p style="opacity: 0.8;">Je nieuwe productiviteits-partner is geïnstalleerd en klaar voor gebruik</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openWelcome() {
+            window.open('welcome.html', '_blank');
+        }
+
+        function openNewTab() {
+            window.open('newtab.html', '_blank');
+        }
+
+        function showFeatures() {
+            alert('FlowTab Features:\n\n' +
+                  '⏰ Live Clock & Date\n' +
+                  '💭 Smart Quotes\n' +
+                  '✅ Minimal To-Do List\n' +
+                  '⏱️ Pomodoro Timer\n' +
+                  '🧘 Mini-Break Exercises\n' +
+                  '🌅 Dynamic Backgrounds\n' +
+                  '📌 Pin Reminder\n' +
+                  '🌊 Welcome Page');
+        }
+
+        console.log('FlowTab Welcome test page loaded');
+    </script>
+</body>
+</html>
